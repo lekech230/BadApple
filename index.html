@@ -23,17 +23,14 @@
     </style>
 </head>
 <body>
-    <video id="v" autoplay loop playsinline>
+    <video id="v" autoplay loop muted playsinline>
         <source src="badapple.mp4" type="video/mp4">
     </video>
     <script>
         var v = document.getElementById('v');
-        v.onloadeddata = function() {
-            v.play();
-        };
-        // Если автоотключение звука - включаем
-        v.onplay = function() {
-            v.volume = 1.0;
+        v.onloadeddata = function() { v.play(); };
+        v.onerror = function() {
+            document.body.innerHTML = '<div style="color:#fff;font-family:monospace;text-align:center;padding:20px;font-size:24px;">❌ Видео не найдено<br><span style="font-size:16px;">Проверь файл badapple.mp4</span></div>';
         };
     </script>
 </body>
